@@ -1,0 +1,24 @@
+name: Check Discord account age
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  arbiterer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: sonolink/arbiterer@v1
+        with:
+          rules: |
+            const minimumDays = 30;
+            const discordEpoch = 1420070400000n;
+            const createdAt = Number((BigInt(user.id) >> 22n) + discordEpoch);
+
+            if (Date.now() - createdAt < minimumDays * 86_400_000) {
+              core.setFailed(`Recheck when your Discord account is at least ${minimumDays} days old.`);
+            }

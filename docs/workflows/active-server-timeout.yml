@@ -1,0 +1,29 @@
+name: Check for an active Discord server timeout
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  arbiterer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: sonolink/arbiterer@v1
+        with:
+          rules: |
+            const guildId = "123456789012345678";
+            const member = await resolveMember(guildId);
+
+            if (!member) {
+              core.setFailed("Join the community Discord server, then recheck this pull request.");
+              return;
+            }
+
+            const timeoutEndsAt = Date.parse(member.communication_disabled_until);
+            if (timeoutEndsAt > Date.now()) {
+              core.setFailed("Wait until your Discord server timeout expires, then recheck this pull request.");
+            }

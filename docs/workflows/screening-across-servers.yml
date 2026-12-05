@@ -1,0 +1,30 @@
+name: Check Discord membership screening
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  arbiterer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: sonolink/arbiterer@v1
+        with:
+          rules: |
+            const guildIds = ["123456789012345678", "345678901234567890"];
+            let screeningPending = false;
+
+            for (const guildId of guildIds) {
+              const member = await resolveMember(guildId);
+              if (!member) continue;
+              if (!member.pending) return;
+              screeningPending = true;
+            }
+
+            core.setFailed(screeningPending
+              ? "Finish membership screening in a participating Discord server, then recheck."
+              : "Join a participating Discord server, then recheck.");

@@ -1,0 +1,38 @@
+name: Check Discord role or tenure
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  arbiterer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: sonolink/arbiterer@v1
+        with:
+          rules: |
+            const guildId = "123456789012345678";
+            const trustedRoleId = "234567890123456789";
+            const minimumDays = 7;
+
+            const member = await resolveMember(guildId);
+            if (!member) {
+              core.setFailed("Join the community Discord server, then recheck this pull request.");
+              return;
+            }
+
+            if (member.roles.includes(trustedRoleId)) return;
+
+            const joinedAt = Date.parse(member.joined_at);
+            if (!Number.isFinite(joinedAt)) {
+              core.setFailed("Your Discord join date is unavailable. Contact the maintainers.");
+              return;
+            }
+
+            if (Date.now() - joinedAt < minimumDays * 86_400_000) {
+              core.setFailed(`Recheck after ${minimumDays} days in the community Discord server.`);
+            }

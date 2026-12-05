@@ -1,0 +1,74 @@
+[project]
+site_name = "Arbiterer"
+site_url = "https://arbiterer.sonolink.dev/"
+site_description = "Setup, configuration, and Discord rules examples for Arbiterer."
+site_author = "SonoLink Development Team"
+
+docs_dir = "docs"
+site_dir = "site"
+use_directory_urls = true
+extra_css = ["assets/arbiterer.css"]
+
+nav = [
+    { "Overview" = "index.md" },
+    { "Getting started" = "getting-started.md" },
+    { "Contributor experience" = "usage.md" },
+    { "Configuration" = "configuration.md" },
+    { "Resources" = "resources.md" },
+    { "Rules examples" = [
+        { "Account age" = "account-age.md" },
+        { "Role or time in server" = "role-or-tenure.md" },
+        { "Screening across servers" = "screening-across-servers.md" },
+        { "Require two-factor authentication" = "require-mfa.md" },
+        { "Active server timeout" = "active-server-timeout.md" },
+    ] },
+]
+
+[project.theme]
+variant = "modern"
+language = "en"
+logo = "assets/logo.png"
+favicon = "assets/logo.png"
+font.text = "Saira"
+font.code = "JetBrains Mono"
+features = [
+    "content.code.copy",
+    "content.tooltips",
+    "navigation.top",
+    "toc.follow",
+]
+
+[project.theme.icon]
+repo = "lucide/git-pull-request"
+menu = "lucide/menu"
+search = "lucide/search"
+copy = "lucide/copy"
+previous = "lucide/chevron-left"
+next = "lucide/chevron-right"
+top = "lucide/arrow-up"
+admonition.warning = "lucide/triangle-alert"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+attr_list = {}
+md_in_html = {}
+admonition = {}
+toc.permalink = "#"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.pygments_lang_class = true
+
+[project.markdown_extensions.pymdownx.snippets]
+check_paths = true
+dedent_subsections = true

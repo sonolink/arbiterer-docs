@@ -1,0 +1,20 @@
+name: Check Discord two-factor authentication
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  arbiterer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: sonolink/arbiterer@v1
+        with:
+          rules: |
+            if (!user.mfa_enabled) {
+              core.setFailed("Enable two-factor authentication on your Discord account, then recheck this pull request.");
+            }

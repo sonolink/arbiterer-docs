@@ -1,0 +1,8 @@
+services:
+  docs:
+    image: zensical/zensical:0.1.5
+    working_dir: /docs
+    volumes:
+      - .:/docs
+    ports:
+      - "127.0.0.1:8000:8000"
